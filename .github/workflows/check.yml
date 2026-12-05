@@ -1,0 +1,32 @@
+name: check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: kaizosha-web }
+      - uses: actions/checkout@v4
+        with: { repository: Kaizosha/together-web, path: together-web }
+      - uses: actions/checkout@v4
+        with: { repository: Kaizosha/sekai-web, path: sekai-web }
+      - uses: actions/checkout@v4
+        with: { repository: Kaizosha/hush-web, path: hush-web }
+      - uses: actions/checkout@v4
+        with: { repository: Kaizosha/modscan-web, path: modscan-web }
+      - uses: actions/checkout@v4
+        with: { repository: Kaizosha/morph-web, path: morph-web }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Site contract
+        working-directory: kaizosha-web
+        run: node tools/site.mjs check
+      - name: Install browser
+        working-directory: kaizosha-web
+        run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
+      - name: Tests
+        working-directory: kaizosha-web
+        run: node --test 'tools/*.test.mjs'

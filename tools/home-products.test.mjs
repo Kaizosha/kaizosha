@@ -156,3 +156,43 @@ test('pagehide cancels both queued frame and delayed navigation; BFCache restore
 test('navigation destination cannot be replaced by keyboard pagination during handoff delay',()=>{
   const h=harness({seed:1}),r=h.story();r.exploreLink.click();h.next.click({detail:0});h.flush();assert.equal(new URL(h.assignments[0]).hostname,'i.kaizosha.org');
 });
+
+// Properties over arbitrary PREV / NEXT walks. History: "keeps each name,
+// description, metadata line, and product destination paired while shuffling",
+// "stable previous/next history", and stable sequence labels.
+const { SITES, directoryCatalog } = await import('./site.mjs');
+const { forAll } = await import('./property.mjs');
+const catalog = new Map(directoryCatalog(SITES[0]).map(record => [record.name, record]));
+const snapshot = h => h.records.map(r => [r.cell.dataset.productSlot, r.cell.dataset.productName].join(':')).join('|');
+
+test('every arrangement shows four distinct, correctly paired catalog records', () => {
+  assert.equal(catalog.size, 6);
+  forAll(300, (rng, seed) => {
+    const h = harness({ seed, fine: rng.bool(), reduced: rng.bool() });
+    for (let step = rng.int(0, 12); step >= 0; step--) {
+      const names = h.records.map(r => r.cell.dataset.productName);
+      assert.equal(new Set(names).size, 4, `distinct products: ${names}`);
+      for (const r of h.records) {
+        const record = catalog.get(r.cell.dataset.productName);
+        assert(record, `unknown product ${r.cell.dataset.productName}`);
+        assert.equal(r.nameLink.textContent, record.name);
+        assert.equal(r.description.textContent, record.description);
+        assert.equal(r.meta.textContent, record.meta);
+        assert.equal(new URL(r.nameLink.href).origin, record.url);
+        assert.equal(new URL(r.exploreLink.href).origin, record.url);
+        assert.equal(r.eyebrow.textContent, `${record.name === 'i' ? 'story' : 'product'} / ${record.sequence}`);
+      }
+      (rng.bool() ? h.next : h.previous).click();
+      h.flush();
+    }
+  });
+});
+
+test('PREV undoes NEXT: arrangement history is stable in both directions', () => {
+  forAll(200, (rng, seed) => {
+    const h = harness({ seed });
+    const trail = [snapshot(h)];
+    for (let step = rng.int(1, 8); step > 0; step--) { h.next.click(); h.flush(); trail.push(snapshot(h)); }
+    while (trail.length > 1) { trail.pop(); h.previous.click(); h.flush(); assert.equal(snapshot(h), trail.at(-1)); }
+  });
+});
