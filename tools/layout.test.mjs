@@ -73,6 +73,10 @@ async function inspect(browser, url, { width, height, colorScheme = "dark", java
         .map((element) => ({ label: element.textContent.trim().slice(0, 30), ...JSON.parse(JSON.stringify(element.getBoundingClientRect())) }))
         .filter((box) => box.width < 24 || box.height < 24)
         .map((box) => `${box.label} ${Math.round(box.width)}×${Math.round(box.height)}`),
+      // A label squeezed to a column of single letters is taller than three of its own lines.
+      crushedLabels: [...document.querySelectorAll(".entry-head > span:first-of-type, .entry-sub > span:first-of-type")]
+        .filter((label) => label.textContent.trim().length < 40 && label.getBoundingClientRect().height > 3.5 * Number.parseFloat(getComputedStyle(label).lineHeight))
+        .map((label) => label.textContent.trim()),
     };
   });
   await context.close();
@@ -95,6 +99,7 @@ test("every page holds its layout, theme, CSP and targets in a real browser", { 
           assert.deepEqual(facts.problems.filter((text) => !/status of 404/.test(text)), [], `${where} logs errors at ${width}px`);
           assert(facts.heading && facts.bodyVisible, `${where} hides its heading at ${width}px`);
           assert.deepEqual(facts.smallTargets, [], `${where} has controls under 24px at ${width}px`);
+          assert.deepEqual(facts.crushedLabels, [], `${where} squeezes a row label into a vertical strip at ${width}px`);
           const [surface, ink] = colorScheme === "dark" ? TONES : [...TONES].reverse();
           assert.deepEqual([facts.surface, facts.ink], [rgb(surface), rgb(ink)], `${where} must follow the ${colorScheme} system theme`);
         }

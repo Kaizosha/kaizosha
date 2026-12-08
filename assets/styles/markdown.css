@@ -1083,7 +1083,8 @@ h2.section-title::before {
   gap: 0 1ch;
   padding: 0.7rem 0.8rem;
   border: 1px solid var(--line);
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  /* The label keeps its width; a long value wraps instead of crushing it. */
+  grid-template-columns: auto minmax(max-content, 1fr) minmax(0, auto);
 }
 
 .entry-head {
