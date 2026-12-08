@@ -597,6 +597,22 @@ function directoryViolations(site, pages, family) {
     if (!record) fail(`${entry.name} is missing from the directory`);
     else if (record.sequence !== entry.sequence || record.url !== entry.origin) fail(`${entry.name} must be ${entry.sequence} → ${entry.origin}`);
   }
+  // Half the catalog lives in an inert <template>, so crawlers learn the full list from JSON-LD.
+  const { elements } = pages.find((page) => page.file === "index.html");
+  let structured = [];
+  try {
+    const data = JSON.parse(elements.find((el) => el.tag === "script" && el.attrs.type === "application/ld+json")?.text ?? "{}");
+    structured = (data["@graph"] ?? []).find((node) => node["@type"] === "ItemList")?.itemListElement ?? [];
+  } catch {}
+  for (const entry of listed) {
+    const record = catalog.find((item) => item.name === entry.name);
+    const item = structured.find((node) => node.name === entry.name);
+    if (!item) fail(`${entry.name} is missing from the JSON-LD product list`);
+    else if (item.url !== `${entry.origin}/` || item.position !== Number(entry.sequence) || item.description !== record?.description) {
+      fail(`JSON-LD product list entry for ${entry.name} must match the directory (position, url, description)`);
+    }
+  }
+  if (structured.length !== listed.length) fail(`JSON-LD product list must have exactly ${listed.length} entries`);
   for (const record of catalog) {
     for (const field of ["name", "sequence", "url", "description", "meta"]) {
       if (!record[field]) fail(`directory record ${record.name ?? "?"} has no ${field}`);

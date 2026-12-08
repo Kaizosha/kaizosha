@@ -28,6 +28,7 @@ const edit = (file, change) => (root) => {
   return true;
 };
 const MUTATIONS = {
+  "product missing from the crawlable JSON-LD list": edit("index.html", (html) => html.replace(/"url": "https:\/\/morph\.kaizosha\.org\/",\s*"description"/, '"url": "https://kaizosha.org/", "description"')),
   "inline script the CSP will block": edit("index.html", (html) => html.replace("</head>", "<script>boot()</script></head>")),
   "inline style attribute": edit("index.html", (html) => html.replace("<main", '<main style="color:red"')),
   "inline event handler": edit("index.html", (html) => html.replace("<main", '<main onclick="go()"')),

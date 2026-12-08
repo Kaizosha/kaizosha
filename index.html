@@ -48,7 +48,10 @@
             "@id": "https://kaizosha.org/#organization",
             "name": "Kaizōsha",
             "legalName": "Kaizosha Private Limited",
-            "alternateName": ["改造社", "Kaizosha"],
+            "alternateName": [
+              "改造社",
+              "Kaizosha"
+            ],
             "description": "Kaizōsha designs and builds useful software products for web and mobile platforms, including open-source tools.",
             "slogan": "From Me Comes The Future",
             "foundingDate": "2026",
@@ -86,18 +89,31 @@
                 "availableLanguage": "English"
               }
             ],
-            "sameAs": ["https://github.com/Kaizosha", "https://x.com/KaizoshaX"],
-            "founder": { "@id": "https://kaizosha.org/#creator" }
+            "sameAs": [
+              "https://github.com/Kaizosha",
+              "https://x.com/KaizoshaX"
+            ],
+            "founder": {
+              "@id": "https://kaizosha.org/#creator"
+            }
           },
           {
             "@type": "Person",
             "@id": "https://kaizosha.org/#creator",
             "name": "Kaizō Konpaku",
-            "alternateName": ["Kon", "Kaizo Konpaku", "KaizoKonpaku"],
+            "alternateName": [
+              "Kon",
+              "Kaizo Konpaku",
+              "KaizoKonpaku"
+            ],
             "url": "https://kaizosha.org/#creator",
-            "sameAs": ["https://github.com/KaizoKonpaku"],
+            "sameAs": [
+              "https://github.com/KaizoKonpaku"
+            ],
             "jobTitle": "Software Engineer",
-            "worksFor": { "@id": "https://kaizosha.org/#organization" }
+            "worksFor": {
+              "@id": "https://kaizosha.org/#organization"
+            }
           },
           {
             "@type": "WebSite",
@@ -105,7 +121,9 @@
             "url": "https://kaizosha.org/",
             "name": "Kaizōsha",
             "alternateName": "Kaizosha",
-            "publisher": { "@id": "https://kaizosha.org/#organization" },
+            "publisher": {
+              "@id": "https://kaizosha.org/#organization"
+            },
             "inLanguage": "en"
           },
           {
@@ -114,11 +132,77 @@
             "url": "https://kaizosha.org/",
             "name": "Kaizōsha — Software Company",
             "description": "Kaizōsha designs and builds useful software products for web and mobile platforms, including open-source tools.",
-            "dateModified": "2026-08-30",
-            "isPartOf": { "@id": "https://kaizosha.org/#website" },
-            "about": { "@id": "https://kaizosha.org/#organization" },
-            "author": { "@id": "https://kaizosha.org/#creator" },
-            "inLanguage": "en"
+            "dateModified": "2026-12-08",
+            "isPartOf": {
+              "@id": "https://kaizosha.org/#website"
+            },
+            "about": {
+              "@id": "https://kaizosha.org/#organization"
+            },
+            "author": {
+              "@id": "https://kaizosha.org/#creator"
+            },
+            "inLanguage": "en",
+            "mainEntity": {
+              "@id": "https://kaizosha.org/#products"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://kaizosha.org/#products",
+            "name": "Kaizōsha products and stories",
+            "numberOfItems": 7,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Together",
+                "url": "https://together.kaizosha.org/",
+                "description": "Watch videos from your local library with on-device captions and translation. Review transcripts and export subtitles or captioned video."
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Sekai",
+                "url": "https://sekai.kaizosha.org/",
+                "description": "An offline-first native globe package for SwiftUI, rendered with Metal and built for every Apple platform."
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Hush",
+                "url": "https://hush.kaizosha.org/",
+                "description": "A native macOS assistant for live audio, text, screen capture, and the context you choose to keep."
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "ModScan",
+                "url": "https://modscan.kaizosha.org/",
+                "description": "A keyboard-first terminal interface for finding node_modules, comparing their size and age, and reclaiming disk space."
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "Morph",
+                "url": "https://morph.kaizosha.org/",
+                "description": "An iPhone- and iPad-first Safari extension for previewable, reversible edits to the webpage you have open."
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "name": "i",
+                "url": "https://i.kaizosha.org/",
+                "description": "A life before language. A scroll-driven 3D manhwa by Kaizō Konpaku: one enclosed world, a girl growing up, and her father's silence."
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "name": "TL;Pinch",
+                "url": "https://tlpinch.kaizosha.org/",
+                "description": "Pinch a web page in Safari for a summary, or select a passage to have it explained. It runs on your device with Apple Intelligence."
+              }
+            ]
           }
         ]
       }
