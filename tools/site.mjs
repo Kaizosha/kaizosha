@@ -64,6 +64,7 @@ export const SITES = [
   product("hush", "Hush", "03"),
   product("modscan", "ModScan", "04"),
   product("morph", "Morph", "05"),
+  product("tlpinch", "TL;Pinch", "07"),
   {
     id: "i",
     name: "i",

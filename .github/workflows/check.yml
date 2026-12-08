@@ -19,6 +19,8 @@ jobs:
         with: { repository: Kaizosha/modscan-web, path: modscan-web }
       - uses: actions/checkout@v4
         with: { repository: Kaizosha/morph-web, path: morph-web }
+      - uses: actions/checkout@v4
+        with: { repository: Kaizosha/tlpinch-web, path: tlpinch-web }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - name: Site contract

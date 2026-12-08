@@ -90,13 +90,13 @@ function harness({ fine = true, reduced = false, seed = 1 } = {}) {
   return { records, main, previous, next, story, websiteProduct, hover, wheel, touch, window, document, body, assignments, flush, flushFrame, frames, timers };
 }
 
-test('i appears on every first arrangement; all six stable identities remain in rotation',()=>{
+test('i appears on every first arrangement; all seven stable identities remain in rotation',()=>{
   const seen = new Map();
   for(let seed=1;seed<=50;seed++) {
     const h = harness({seed}); assert(h.story()); assert.equal(h.story().eyebrow.textContent,'story / 06');
     for(let page=0;page<4;page++){ for(const r of h.records) seen.set(r.cell.dataset.productName,r.eyebrow.textContent); h.next.click(); h.flush(); }
   }
-  assert.equal(seen.size,6); assert.equal(seen.get('ModScan'),'product / 04'); assert.equal(seen.get('Morph'),'product / 05');
+  assert.equal(seen.size,7); assert.equal(seen.get('TL;Pinch'),'product / 07'); assert.equal(seen.get('ModScan'),'product / 04'); assert.equal(seen.get('Morph'),'product / 05');
 });
 test('explicit story navigation continues same-tab with slot and mark, without the local scroll offset',()=>{
   for(const keyboard of [false,true]) { const h=harness(), r=h.story(); h.hover(r); r.content.scrollTop=31.26;
@@ -166,7 +166,7 @@ const catalog = new Map(directoryCatalog(SITES[0]).map(record => [record.name, r
 const snapshot = h => h.records.map(r => [r.cell.dataset.productSlot, r.cell.dataset.productName].join(':')).join('|');
 
 test('every arrangement shows four distinct, correctly paired catalog records', () => {
-  assert.equal(catalog.size, 6);
+  assert.equal(catalog.size, SITES.filter((site) => site.sequence).length);
   forAll(300, (rng, seed) => {
     const h = harness({ seed, fine: rng.bool(), reduced: rng.bool() });
     for (let step = rng.int(0, 12); step >= 0; step--) {
