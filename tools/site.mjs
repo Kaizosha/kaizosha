@@ -47,6 +47,7 @@ const product = (id, name, sequence) => ({
 });
 
 // Product order is the public PREV / NEXT ring and the directory sequence.
+// 04 (Skeleton) is reserved for a product that has no site yet; 06 is the story.
 export const SITES = [
   {
     id: "kaizosha",
@@ -59,12 +60,12 @@ export const SITES = [
     // Published here only as the source the product sites copy from.
     sourceOnly: ["assets/styles/product.css", "assets/scripts/product.js"],
   },
-  product("together", "Together", "01"),
+  product("modscan", "ModScan", "01"),
   product("sekai", "Sekai", "02"),
-  product("hush", "Hush", "03"),
-  product("modscan", "ModScan", "04"),
-  product("morph", "Morph", "05"),
-  product("tlpinch", "TL;Pinch", "07"),
+  product("tlpinch", "TL;Pinch", "03"),
+  product("together", "Together", "05"),
+  product("hush", "Hush", "07"),
+  product("morph", "Morph", "08"),
   {
     id: "i",
     name: "i",

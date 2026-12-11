@@ -96,7 +96,7 @@ test('i appears on every first arrangement; all seven stable identities remain i
     const h = harness({seed}); assert(h.story()); assert.equal(h.story().eyebrow.textContent,'story / 06');
     for(let page=0;page<4;page++){ for(const r of h.records) seen.set(r.cell.dataset.productName,r.eyebrow.textContent); h.next.click(); h.flush(); }
   }
-  assert.equal(seen.size,7); assert.equal(seen.get('TL;Pinch'),'product / 07'); assert.equal(seen.get('ModScan'),'product / 04'); assert.equal(seen.get('Morph'),'product / 05');
+  assert.equal(seen.size,7); assert.equal(seen.get('TL;Pinch'),'product / 03'); assert.equal(seen.get('ModScan'),'product / 01'); assert.equal(seen.get('Morph'),'product / 08');
 });
 test('explicit story navigation continues same-tab with slot and mark, without the local scroll offset',()=>{
   for(const keyboard of [false,true]) { const h=harness(), r=h.story(); h.hover(r); r.content.scrollTop=31.26;
