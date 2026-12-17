@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { repository: Kaizosha/modscan-web, path: modscan-web }
       - uses: actions/checkout@v4
-        with: { repository: Kaizosha/morph-web, path: morph-web }
+        with: { repository: Kaizosha/skeleton-web, path: skeleton-web }
       - uses: actions/checkout@v4
         with: { repository: Kaizosha/tlpinch-web, path: tlpinch-web }
       - uses: actions/setup-node@v4

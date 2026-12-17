@@ -132,7 +132,7 @@
             "url": "https://kaizosha.org/",
             "name": "Kaizōsha — Software Company",
             "description": "Kaizōsha designs and builds useful software products for web and mobile platforms, including open-source tools.",
-            "dateModified": "2026-12-10",
+            "dateModified": "2026-12-17",
             "isPartOf": {
               "@id": "https://kaizosha.org/#website"
             },
@@ -176,6 +176,13 @@
               },
               {
                 "@type": "ListItem",
+                "position": 4,
+                "name": "Skeleton",
+                "url": "https://skeleton.kaizosha.org/",
+                "description": "Live text, translation and pronunciation as you speak, on your device. Use it on your own, with two people on one iPhone or iPad, or across nearby devices."
+              },
+              {
+                "@type": "ListItem",
                 "position": 5,
                 "name": "Together",
                 "url": "https://together.kaizosha.org/",
@@ -194,13 +201,6 @@
                 "name": "Hush",
                 "url": "https://hush.kaizosha.org/",
                 "description": "A native macOS assistant for live audio, text, screen capture, and the context you choose to keep."
-              },
-              {
-                "@type": "ListItem",
-                "position": 8,
-                "name": "Morph",
-                "url": "https://morph.kaizosha.org/",
-                "description": "An iPhone- and iPad-first Safari extension for previewable, reversible edits to the webpage you have open."
               }
             ]
           }
@@ -210,7 +210,7 @@
     <link rel="stylesheet" href="/assets/styles/brand.css?v=4722d669ef">
     <link rel="stylesheet" href="/assets/styles/markdown.css?v=fb0947eaca">
     <link rel="stylesheet" href="/assets/styles/site-language.css?v=d9aabfd9d6">
-    <script src="/assets/scripts/site-language.js?v=99f9ce0a7e" defer></script>
+    <script src="/assets/scripts/site-language.js?v=027c6211ab" defer></script>
     <link rel="stylesheet" href="/assets/styles/story-entry.css?v=d594f0d781">
     <script src="/assets/scripts/site-motion.js?v=8f8a5d2fc3" defer></script>
     <script src="/assets/scripts/home-products.js?v=63899b149e" defer></script>
@@ -343,6 +343,14 @@
       <template data-product-catalog>
         <span
           data-product-catalog-item
+          data-product-name="Skeleton"
+          data-product-sequence="04"
+          data-product-url="https://skeleton.kaizosha.org"
+          data-product-description="Live text, translation and pronunciation as you speak, on your device. Use it on your own, with two people on one iPhone or iPad, or across nearby devices."
+          data-product-meta="iPhone and iPad / iOS and iPadOS 26 or later / In development"
+        ></span>
+        <span
+          data-product-catalog-item
           data-product-name="Together"
           data-product-sequence="05"
           data-product-url="https://together.kaizosha.org"
@@ -356,14 +364,6 @@
           data-product-url="https://hush.kaizosha.org"
           data-product-description="A native macOS assistant for live audio, text, screen capture, and the context you choose to keep."
           data-product-meta="macOS application / Swift + SwiftUI / In active development"
-        ></span>
-        <span
-          data-product-catalog-item
-          data-product-name="Morph"
-          data-product-sequence="08"
-          data-product-url="https://morph.kaizosha.org"
-          data-product-description="An iPhone- and iPad-first Safari extension for previewable, reversible edits to the webpage you have open."
-          data-product-meta="Safari extension / Swift + SwiftUI / In development"
         ></span>
       </template>
       <p class="u-screen-reader" role="status" aria-live="polite" aria-atomic="true" data-products-status></p>
